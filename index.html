@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Electronics Lab</title>
+<style>html,body{margin:0;background:#0c111b;color:#dce5f5;font-family:system-ui,sans-serif}#boot{padding:24px;max-width:760px;margin:0 auto;line-height:1.5}#boot pre{white-space:pre-wrap;background:#121a28;border:1px solid #25324a;border-radius:8px;padding:12px;font-size:13px}</style></head>
+<body><div id="root"></div>
+<div id="boot" hidden></div>
+<noscript><p style="padding:24px">Electronics Lab necesita JavaScript activado.</p></noscript>
+<script>
+  // Si la aplicación no arranca, se muestra el motivo en pantalla en lugar de una página en blanco.
+  window.__bootErrors = [];
+  addEventListener('error', function (e) { window.__bootErrors.push(String(e.message || e.error || 'error de carga')); });
+  addEventListener('unhandledrejection', function (e) { window.__bootErrors.push(String(e.reason && e.reason.message || e.reason)); });
+  window.__showBoot = function (extra) {
+    var b = document.getElementById('boot'); if (!b) return; b.hidden = false;
+    b.innerHTML = '<h2>La aplicación no ha podido arrancar</h2><p>Abre la consola del navegador (F12 → Console) y copia el error. Esto es lo que se ha detectado:</p><pre></pre>' +
+      '<p>Comprueba que usas <b>Node 20.19 o superior</b> (<code>node -v</code>) y que has hecho <code>npm install</code> en la carpeta del proyecto.</p>';
+    b.querySelector('pre').textContent = (window.__bootErrors.concat(extra ? [extra] : [])).join('\n\n') || 'Sin errores registrados: el módulo principal no llegó a ejecutarse (¿extensión del navegador bloqueando localhost?).';
+  };
+  setTimeout(function () { var r = document.getElementById('root'); if (r && !r.children.length) window.__showBoot(); }, 4000);
+</script>
+<script type="module" src="/src/main.tsx"></script></body></html>

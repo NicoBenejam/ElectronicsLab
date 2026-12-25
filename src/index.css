@@ -1,0 +1,16 @@
+@import 'katex/dist/katex.min.css';
+@tailwind base; @tailwind components; @tailwind utilities;
+:root { color-scheme: dark; --bg:#0c111b; --panel:#121a28; --panel2:#18223a; --line:#25324a; --ink:#dce5f5; --mute:#8b9ab6;
+  --accent:#4f8cff; --accent-soft:#4f8cff22; --amp:#f2b04a; --volt:#4fd1d9; --ok:#4cc38a; --bad:#f06a6a; }
+html,body,#root { height:100%; }
+body { background:var(--bg); color:var(--ink); font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; font-size:15px; line-height:1.55; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:4px; }
+::-webkit-scrollbar { width:10px; height:10px } ::-webkit-scrollbar-thumb { background:var(--line); border-radius:6px }
+.katex { color:var(--ink); font-size:1.08em }
+@media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important } }
+
+.flow { stroke-dasharray: 1 11; animation: flow 1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -12; } }
+.flow-ac { animation-name: flow-ac; }
+@keyframes flow-ac { from { stroke-dashoffset: 0 } to { stroke-dashoffset: -12 } }
+kbd { border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 4px; font-family:ui-monospace,monospace; font-size:.85em; color:var(--ink) }
